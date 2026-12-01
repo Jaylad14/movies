@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+</head>
+<style>
+.h2{
+        text-align: center;
+        margin-top: 0;
+    }
+.navbar {
+            background-color: #333;
+            padding: 12px 30px;
+        }
+
+.navbar a{
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+.container{
+            width: 450px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 25px 30px;
+            border-radius: 6px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+        }
+
+    
+</style>
+
+<body>
+     <div class="navbar">
+        <a href="{% url 'add_movie' %}">Add movie</a>
+        <a href="{% url 'movie_list' %}">All movies</a>
+    </div>
+
+    <div class="container">
+        <h2>Add Movie</h2>
+        <form action="" method="POST">
+            {% csrf_token %}
+            <table>
+                <tr>
+                    <td>Movie name</td>
+                    <td><input type="text" name="movie_name"></td>
+                </tr>
+                <tr>
+                    <td>Actor</td>
+                    <td><input type="text" name="actor"></td>
+                </tr>
+                <tr>
+                    <td>Actress</td>
+                    <td><input type="text" name="actress"></td>
+                </tr>
+                <tr>
+                    <td>Release date</td>
+                    <td><input type="date" name="release_date"></td>
+                </tr>
+                <tr>
+                    <td>Director</td>
+                    <td><input type="text" name="director"></td>
+                </tr>
+                <tr>
+                    <td>Producer</td>
+                    <td><input type="text" name="producer"></td>
+                </tr>
+                 <tr>
+                    <td></td>
+                    <td><input type="submit" value="Submit"></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

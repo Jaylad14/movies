@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie list</title>
+</head>
+<style>
+
+ .navbar {
+            background-color: #333;
+            padding: 12px 30px;
+         }
+
+.navbar a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+.container {
+            width:900px;
+            margin:40px auto;
+            background-color:white;
+            padding:25px 30px;
+            border-radius: 6px;
+            box-shadow: 0 0 8px rgba(3, 0, 0, 0.15);
+        }
+table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+ h2 {
+       text-align: center;
+       margin-top: 0;
+    }
+
+th, td {
+          padding: 8px;
+          text-align: left;
+          border-bottom: 1px solid #ddd;
+        }
+
+</style>
+<body>
+     <div class="navbar">
+        <a href="{% url 'add_movie' %}">Add movie</a>
+        <a href="{% url 'movie_list' %}">All movies</a>
+    </div>
+
+     <div class="container">
+        <h2>All Movies</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Actor</th>
+                <th>Actress</th>
+                <th>Release date</th>
+                <th>Director</th>
+                <th>Producer</th>
+                <th>Action</th>
+            </tr>
+            {% for m in movies %}
+            <tr>
+                <td>{{ m.movie_name }}</td>
+                <td>{{ m.actor }}</td>
+                <td>{{ m.actress }}</td>
+                <td>{{ m.release_date }}</td>
+                <td>{{ m.director }}</td>
+                <td>{{ m.producer }}</td>
+                <td>
+                    <form action="{% url 'delete_movie' m.id %}" method="POST" onsubmit="return confirm('Delete this movie?')">
+                        {% csrf_token %}
+                        <input type="submit" value="Delete">
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>  
+</body>
+</html>
