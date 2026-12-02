@@ -28,6 +28,13 @@
             border-radius: 6px;
             box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
         }
+        
+.error{
+    color: red;
+    font-size:medium;
+
+}
+
 
     
 </style>
@@ -71,7 +78,13 @@
                     <td></td>
                     <td><input type="submit" value="Submit"></td>
                 </tr>
+                
             </table>
+            {% for er in form %}
+                {% if er.errors %}
+                    <p class="error">{{ er.label }} required</p>
+                {% endif %}
+            {% endfor %}
         </form>
     </div>
 </body>

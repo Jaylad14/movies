@@ -1,21 +1,16 @@
 from django.shortcuts import render,redirect
 from moviesapp.models import movie
+from moviesapp.forms import MovieForm
 
 
 def add_movie(request):
+    form = MovieForm()
     if request.method == 'POST':
-        name = request.POST['movie_name']
-        actor = request.POST['actor']
-        actress = request.POST['actress']
-        date = request.POST['release_date']
-        director = request.POST['director']
-        producer = request.POST['producer']
-        
-        movie.objects.create(movie_name=name, actor=actor, actress=actress,
-                             release_date=date, director=director, producer=producer)
-        
-        return redirect('movie_list')
-    return render(request, 'add_movie.html')
+        form = MovieForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('movie_list')
+    return render(request, 'add_movie.html', {'form': form})
 
 def movie_list(request):
     movies = movie.objects.all()
